@@ -251,6 +251,140 @@ registerActivity('helpBee', startHelpBee);
 registerReset(resetHelpBee);
 
 // =====================================================================
+// ===== MEMBER 3: BUTTERFLY GARDEN ===================================
+// =====================================================================
+const BUTTERFLY_PAIRS = [
+  { id: 'yellow', name: 'Yellow', symbol: '🦋', flower: '🌻', cue: 'yellow sunflower' },
+  { id: 'pink', name: 'Pink', symbol: '🦋', flower: '🌷', cue: 'pink tulip' },
+  { id: 'white', name: 'White', symbol: '🦋', flower: '🌼', cue: 'white daisy' }
+];
+
+let butterflyMatchedCount = 0;
+let butterflyTimer = null;
+
+function makeButterflyPairButton(pair, kind) {
+  const btn = document.createElement('button');
+  btn.className = 'btn butterfly-pair-btn butterfly-' + kind + ' butterfly-' + pair.id;
+  btn.dataset.id = pair.id;
+  btn.dataset.kind = kind;
+
+  const icon = document.createElement('span');
+  icon.className = kind === 'butterfly' ? 'butterfly-choice-symbol' : 'flower-choice-symbol';
+  icon.textContent = kind === 'butterfly' ? pair.symbol : pair.flower;
+  icon.setAttribute('aria-hidden', 'true');
+
+  const label = document.createElement('span');
+  label.className = 'butterfly-choice-label';
+  label.textContent = kind === 'butterfly' ? pair.name + ' butterfly' : pair.cue;
+
+  btn.append(icon, label);
+  return btn;
+}
+
+function clearButterflySelection() {
+  document.querySelectorAll('#butterfly-pick-row .butterfly-pair-btn').forEach(function (btn) {
+    btn.classList.remove('selected');
+    btn.setAttribute('aria-pressed', 'false');
+  });
+  state.selectedItem = null;
+}
+
+function markButterflyPairMatched(id) {
+  document.querySelectorAll('#screen-butterflyGarden .butterfly-pair-btn[data-id="' + id + '"]').forEach(function (btn) {
+    btn.disabled = true;
+    btn.classList.remove('selected');
+    btn.classList.add('matched');
+    btn.lastElementChild.textContent += ' ✓ Complete';
+  });
+}
+
+function getButterflyPair(id) {
+  return BUTTERFLY_PAIRS.find(function (pair) { return pair.id === id; });
+}
+
+function startButterflyGarden() {
+  const screen = document.getElementById('screen-butterflyGarden');
+  const area = document.getElementById('butterflyGarden-area');
+
+  screen.querySelector('.instruction').textContent = 'Choose a butterfly, then match it to the flower with the same pattern or colour cue.';
+  screen.querySelector('.feedback').textContent = '';
+  area.innerHTML = '';
+  butterflyMatchedCount = 0;
+  clearTimeout(butterflyTimer);
+  state.selectedItem = null;
+
+  const butterflyTitle = document.createElement('h3');
+  butterflyTitle.textContent = 'Choose a butterfly';
+  const butterflyRow = document.createElement('div');
+  butterflyRow.id = 'butterfly-pick-row';
+
+  BUTTERFLY_PAIRS.forEach(function (pair) {
+    butterflyRow.appendChild(makeButterflyPairButton(pair, 'butterfly'));
+  });
+
+  const flowerTitle = document.createElement('h3');
+  flowerTitle.textContent = 'Match it to a flower';
+  const flowerRow = document.createElement('div');
+  flowerRow.id = 'butterfly-flower-row';
+
+  [BUTTERFLY_PAIRS[1], BUTTERFLY_PAIRS[2], BUTTERFLY_PAIRS[0]].forEach(function (pair) {
+    flowerRow.appendChild(makeButterflyPairButton(pair, 'flower'));
+  });
+
+  area.append(butterflyTitle, butterflyRow, flowerTitle, flowerRow);
+}
+
+function onButterflyPairClick(btn) {
+  const feedback = document.querySelector('#screen-butterflyGarden .feedback');
+  const id = btn.dataset.id;
+
+  if (btn.dataset.kind === 'butterfly') {
+    clearButterflySelection();
+    btn.classList.add('selected');
+    btn.setAttribute('aria-pressed', 'true');
+    state.selectedItem = id;
+    feedback.textContent = 'You selected the ' + getButterflyPair(id).name.toLowerCase() + ' butterfly. Now choose its matching flower.';
+    return;
+  }
+
+  if (state.selectedItem === null) {
+    feedback.textContent = 'Choose a butterfly first.';
+    return;
+  }
+
+  if (state.selectedItem === id) {
+    markButterflyPairMatched(id);
+    butterflyMatchedCount += 1;
+    state.selectedItem = null;
+
+    if (butterflyMatchedCount === BUTTERFLY_PAIRS.length) {
+      feedback.textContent = 'You matched every butterfly! The final garden will become colourful.';
+      butterflyTimer = setTimeout(function () { completeActivity('butterflyGarden'); }, 1500);
+    } else {
+      feedback.textContent = 'Yes! Those are a matching pair. Great job!';
+    }
+    return;
+  }
+
+  feedback.textContent = 'Not quite. Look at the pattern or colour cue and try another flower.';
+}
+
+document.getElementById('butterflyGarden-area').addEventListener('click', function (e) {
+  const btn = e.target.closest('.butterfly-pair-btn');
+  if (btn && !btn.disabled) onButterflyPairClick(btn);
+});
+
+function resetButterflyGarden() {
+  clearTimeout(butterflyTimer);
+  butterflyMatchedCount = 0;
+  state.selectedItem = null;
+  document.getElementById('butterflyGarden-area').innerHTML = '';
+}
+
+registerActivity('butterflyGarden', startButterflyGarden);
+registerReset(resetButterflyGarden);
+
+// =====================================================================
 // ===== MEMBER 4: GARDEN VISUALS ======================================
 // =====================================================================
 (function () {

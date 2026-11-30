@@ -204,6 +204,77 @@ body:has(#screen-garden:not([hidden])) #app { flex: 1; display: flex; flex-direc
   to   { opacity: 1; transform: none; }
 }
 
+/* ===== 4. BUTTERFLY GARDEN (From Member 3) ===== */
+#butterfly-pick-row,
+#butterfly-flower-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.butterfly-pair-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  min-height: 120px;
+  color: var(--text);
+  background: #fffdf5;
+  border: 3px solid var(--border);
+}
+
+.butterfly-pair-btn:hover { background: #fff3c4; }
+.butterfly-choice-symbol,
+.flower-choice-symbol {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+.butterfly-choice-label { margin-top: 6px; }
+
+.butterfly-butterfly.butterfly-yellow .butterfly-choice-symbol { filter: sepia(1) saturate(4) hue-rotate(8deg); }
+.butterfly-butterfly.butterfly-pink .butterfly-choice-symbol { filter: hue-rotate(300deg) saturate(2); }
+.butterfly-butterfly.butterfly-white .butterfly-choice-symbol { filter: grayscale(0.35) brightness(1.25); }
+
+.butterfly-butterfly.butterfly-spots { border-color: #b7791f; }
+.butterfly-butterfly.butterfly-stripes { border-color: #9b4dca; }
+.butterfly-butterfly.butterfly-dots { border-color: #2b74b9; }
+
+.butterfly-pair-btn.selected {
+  border: 5px dashed var(--primary-dark);
+  background: #fff3c4;
+  transform: scale(1.06);
+}
+.butterfly-pair-btn.selected::before {
+  content: 'Selected';
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.butterfly-pair-btn.matched:disabled {
+  color: var(--text);
+  background: var(--success-bg);
+  border: 5px solid var(--primary);
+  cursor: default;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  #butterfly-pick-row,
+  #butterfly-flower-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+  .butterfly-pair-btn { width: 100%; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-pair-btn { transition: none !important; }
+}
+
 /* ===== 5. SMALL SCREENS & REDUCED MOTION ===== */
 @media (max-width: 600px) {
   .screen { padding: 16px; }
