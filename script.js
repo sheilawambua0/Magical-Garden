@@ -42,7 +42,19 @@ function completeActivity(id) {
   state.completedActivities[id] = true;
   state.progress += 1;
   updateProgressText();
-  showScreen(state.progress === 3 ? 'complete' : 'garden');
+
+  // After the final activity, return to the garden first so children can
+  // see the butterflies arrive before the separate completion screen.
+  if (state.progress === 3) {
+    showScreen('garden');
+    if (typeof window.showFinalCelebration === 'function') {
+      window.showFinalCelebration();
+    } else {
+      setTimeout(function () { showScreen('complete'); }, 3500);
+    }
+  } else {
+    showScreen('garden');
+  }
 }
 
 const resetHandlers = [];
@@ -419,6 +431,7 @@ registerReset(resetButterflyGarden);
     let text;
     if (phase === 'intro')        text = 'The garden friends are playing. Look at them!';
     else if (phase === 'leaving') text = 'Oh no! A big gust of wind! Your friends are running away!';
+    else if (phase === 'celebration') text = 'Look! The butterflies are back! You restored the whole garden. Game completed!';
     else if (state.progress === 0) text = 'The garden is empty! Finish the tasks to bring your friends back.';
     else text = lastStory || (state.progress + ' of 3 groups of friends are back. Keep going!');
     el.textContent = text;
@@ -468,6 +481,8 @@ registerReset(resetButterflyGarden);
   function resetGardenVisuals() {
     phaseTimers.forEach(clearTimeout);
     phaseTimers = [];
+    clearTimeout(finalCelebrationTimer);
+    finalCelebrationTimer = null;
     introPlayed = false;
     lastStory = '';
     setPhase('empty');
@@ -492,6 +507,31 @@ registerReset(resetButterflyGarden);
     });
   }
 
+  let finalCelebrationTimer = null;
+
+  function showFinalCelebration() {
+    renderGardenState();
+    phaseTimers.forEach(clearTimeout);
+    phaseTimers = [];
+    clearTimeout(finalCelebrationTimer);
+    setPhase('celebration');
+
+    const butterflyRegion = document.getElementById('garden-scene-butterflyGarden');
+    if (butterflyRegion) {
+      butterflyRegion.classList.add('is-final-arrival');
+    }
+
+    const story = document.getElementById('garden-story');
+    if (story) {
+      story.textContent = 'Look! The butterflies are back! You restored the whole garden. Game completed!';
+    }
+
+    finalCelebrationTimer = setTimeout(function () {
+      if (butterflyRegion) butterflyRegion.classList.remove('is-final-arrival');
+      showScreen('complete');
+    }, 4200);
+  }
+
   const gardenScreen = document.getElementById('screen-garden');
   if (gardenScreen && typeof MutationObserver !== 'undefined') {
     const observer = new MutationObserver(function () {
@@ -503,4 +543,5 @@ registerReset(resetButterflyGarden);
   renderGarden();
   registerReset(resetGardenVisuals);
   window.renderGarden = renderGarden;
+  window.showFinalCelebration = showFinalCelebration;
 })();
