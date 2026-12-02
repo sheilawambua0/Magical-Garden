@@ -22,3 +22,10 @@ Open `index.html` in a browser. No install or server is needed.
 
 ## HCI
 See `HCI-DESIGN-NOTES.md` for the full table of HCI principles, the characteristics of 8 to 12 year olds, and a usability test checklist.
+
+## CREATED BY
+Sheila Wambua
+Sherlyne Waithera Nganga
+Emmanuella Kwai
+Ivy Gitumbu
+Tayseer Somane
