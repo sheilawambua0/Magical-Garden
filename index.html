@@ -11,6 +11,14 @@
 <body>
   <header id="app-header">
     <span class="brand">🌼 Magical Garden</span>
+    <!-- Fun Zone navigation: same place on every screen (consistency), icon + word (recognition over recall) -->
+    <nav id="main-nav" aria-label="Main menu">
+      <button class="nav-btn" data-go="garden">🌳 Garden</button>
+      <button class="nav-btn" data-go="shop">🛍️ Shop</button>
+      <button class="nav-btn" data-go="services">🎉 Fun Days</button>
+      <button class="nav-btn" data-go="basket">🛒 Basket <span id="basket-count" class="basket-count">0</span></button>
+      <button class="nav-btn" data-go="help">❓ Help</button>
+    </nav>
   </header>
 
   <main id="app">
@@ -201,9 +209,52 @@
       <button id="play-again-btn" class="btn">Play again</button>
     </section>
 
+    <!-- ===== Fun Zone screens: Shop, Fun Days (services), Basket, Help ===== -->
+    <section id="screen-shop" class="screen" hidden>
+      <button class="btn back-btn">Back to garden</button>
+      <h2>🛍️ Garden Shop</h2>
+      <p class="instruction">Pick something you like. Tap <strong>Add to basket</strong>.</p>
+      <div id="shop-area" class="card-grid"></div>
+      <p class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="screen-services" class="screen" hidden>
+      <button class="btn back-btn">Back to garden</button>
+      <h2>🎉 Fun Days</h2>
+      <p class="instruction">Fun things to do with friends. A grown-up helps you book.</p>
+      <div id="services-area" class="card-grid"></div>
+      <p class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="screen-basket" class="screen" hidden>
+      <button class="btn back-btn">Back to garden</button>
+      <h2>🛒 My Basket</h2>
+      <div id="basket-area"></div>
+      <p class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="screen-help" class="screen" hidden>
+      <button class="btn back-btn">Back to garden</button>
+      <h2>❓ Help</h2>
+      <div id="help-area" class="help-list">
+        <h3>How do I play?</h3>
+        <p>Tap a garden task. Finish all 3 to make the garden colourful.</p>
+        <h3>How do I buy something?</h3>
+        <ol>
+          <li>Tap <strong>Shop</strong> and add things to your basket.</li>
+          <li>Tap <strong>Basket</strong>.</li>
+          <li>Ask a grown-up to check your basket.</li>
+        </ol>
+        <h3>For grown-ups</h3>
+        <p>This site collects <strong>no names, photos or personal details</strong> from children. No payment is taken here. A grown-up approves each basket and pays at the till or books with our team.</p>
+        <p>Made for children aged 8 to 12, boys and girls. Contact the Fun Zone team through your school or the shop counter.</p>
+      </div>
+    </section>
+
   </main>
 
   <script src="script.js"></script>
+  <script src="funzone.js"></script>
 </body>
 
 </html>
